@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>BlockPact</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020617;
+      --card-bg: rgba(30, 41, 59, 0.55);
+      --accent: #22d3ee;
+      --accent2: #6366f1;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --dim: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: var(--text);
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* ANIMATED BACKGROUND */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      opacity: 0.15;
+      filter: blur(120px);
+      z-index: -1;
+      animation: float 10s infinite alternate ease-in-out;
+    }
+
+    body::before {
+      background: radial-gradient(circle, var(--accent), transparent);
+    }
+
+    body::after {
+      background: radial-gradient(circle, var(--accent2), transparent);
+      right: 0;
+      top: 50%;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(-50px);
+      }
+
+      to {
+        transform: translateY(50px);
+      }
+    }
+
+    .app {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      background: linear-gradient(to right, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* WALLET */
+    .wallet-wrapper {
+      position: relative;
+    }
+
+    .btn-wallet {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(99, 102, 241, 0.2));
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 10px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-wallet:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+    }
+
+    .connected {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .wallet-menu {
+      position: absolute;
+      top: 45px;
+      right: 0;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: none;
+      width: 160px;
+    }
+
+    .wallet-menu button {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--danger);
+      padding: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 70px;
+      border-radius: 30px;
+      backdrop-filter: blur(20px);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* LAYOUT */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 30px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* INPUT */
+    input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.8);
+      color: white;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+    }
+
+    /* BUTTON */
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(34, 211, 238, 0.4);
+    }
+
+    /* STATUS */
+    .status {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .locked {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24;
+    }
+
+    .paid {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+    }
+
+    /* EMPTY */
+    .empty {
+      text-align: center;
+      padding: 30px;
+      color: var(--dim);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <header>
+      <div>
+        <h1>BlockPact</h1>
+        <p style="color:var(--dim)">DeFi Escrow Protocol</p>
+      </div>
+
+      <div class="wallet-wrapper">
+        <button id="walletBtn" class="btn-wallet" onclick="toggleWalletMenu()">
+          Connect Wallet
+        </button>
+
+        <div id="walletMenu" class="wallet-menu">
+          <button onclick="disconnect()">Disconnect</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <div id="hero" class="hero">
+      <h2>Secure Your Work</h2>
+      <p style="color:var(--dim)">Connect wallet to start escrow</p>
+    </div>
+
+    <!-- MAIN -->
+    <div id="main" class="layout hidden">
+
+      <!-- FORM -->
+      <div class="card">
+        <h3>Create Pact</h3>
+
+        <input id="client" placeholder="Client">
+        <input id="freelancer" placeholder="Freelancer">
+        <input id="amount" placeholder="Amount (ETH)">
+
+        <button onclick="createPact()">🔐 Lock Funds</button>
+      </div>
+
+      <!-- LIST -->
+      <div>
+        <h3 style="margin-bottom:10px;">Recent Activity</h3>
+        <div id="list"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    let pacts = [];
+    let account = null;
+
+    // CONNECT
+    async function connectWallet() {
+      const btn = document.getElementById("walletBtn");
+
+      if (window.ethereum) {
+        btn.innerText = "Connecting...";
+        const acc = await window.ethereum.request({ method: "eth_requestAccounts" });
+        account = acc[0];
+
+        btn.innerText = short(account);
+        btn.classList.add("connected");
+
+        document.getElementById("hero").classList.add("hidden");
+        document.getElementById("main").classList.remove("hidden");
+
+        document.getElementById("client").value = account;
+      } else {
+        alert("Install MetaMask");
+      }
+    }
+
+    // TOGGLE MENU
+    function toggleWalletMenu() {
+      if (!account) {
+        connectWallet();
+        return;
+      }
+      const menu = document.getElementById("walletMenu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    // DISCONNECT
+    function disconnect() {
+      account = null;
+      pacts = [];
+
+      document.getElementById("walletBtn").innerText = "Connect Wallet";
+      document.getElementById("walletBtn").classList.remove("connected");
+
+      document.getElementById("hero").classList.remove("hidden");
+      document.getElementById("main").classList.add("hidden");
+
+      document.getElementById("walletMenu").style.display = "none";
+    }
+
+    // CREATE
+    function createPact() {
+      const f = document.getElementById("freelancer").value;
+      const a = document.getElementById("amount").value;
+
+      if (!f || !a) return alert("Fill all fields");
+
+      pacts.unshift({
+        id: Date.now(),
+        freelancer: f,
+        amount: a,
+        status: "LOCKED"
+      });
+
+      render();
+    }
+
+    // RELEASE
+    function release(id) {
+      pacts = pacts.map(p => p.id === id ? { ...p, status: "PAID" } : p);
+      render();
+    }
+
+    // RENDER
+    function render() {
+      const list = document.getElementById("list");
+
+      if (pacts.length === 0) {
+        list.innerHTML = `
+      <div class="card empty">
+        <h4>No escrows yet</h4>
+        <p>Create your first secure pact 🚀</p>
+      </div>
+    `;
+        return;
+      }
+
+      list.innerHTML = "";
+
+      pacts.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "card";
+
+        div.innerHTML = `
+      <p>${short(p.freelancer)}</p>
+      <p style="color:var(--accent);font-weight:bold">${p.amount} ETH</p>
+
+      <span class="status ${p.status === "LOCKED" ? "locked" : "paid"}">
+        ${p.status === "LOCKED" ? "🔒 Locked" : "💸 Paid"}
+      </span>
+
+      ${p.status === "LOCKED"
+            ? `<br><button onclick="release(${p.id})">Release</button>`
+            : ""}
+    `;
+
+        list.appendChild(div);
+      });
+    }
+
+    // SHORT ADDRESS
+    function short(addr) {
+      return addr.slice(0, 6) + "..." + addr.slice(-4);
+    }
+
+    // CLOSE MENU OUTSIDE
+    window.addEventListener("click", function (e) {
+      const btn = document.getElementById("walletBtn");
+      const menu = document.getElementById("walletMenu");
+
+      if (!btn.contains(e.target)) {
+        menu.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+
+</html>
